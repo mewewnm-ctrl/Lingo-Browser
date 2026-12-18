@@ -1,31 +1,26 @@
-# Lingo Browser — iPhone starter
+# Translation backend (planned)
 
-This is the first project scaffold for an iPhone browser with an in-app web view.
-It includes:
-- SwiftUI interface
-- WKWebView browser
-- URL/search field
-- Back, forward, reload
-- A translation control placeholder (the chapter-translation engine is not implemented yet)
+The backend is intentionally not implemented in this starter. The translation pipeline must be server-side so API credentials are not exposed in the iPhone app.
 
-## Important
-This repository is a source-code starter, not an installable iPhone app.
-Building and signing a native iOS app requires Xcode on a Mac or a compatible cloud macOS build service, plus Apple signing credentials for installation on a physical iPhone.
+Planned request contract:
 
-## Add to an Xcode project
-1. On GitHub, upload the contents of this folder to your `Lingo-Browser` repository.
-2. Create a new iOS App project in Xcode (SwiftUI, Swift).
-3. Add `LingoBrowserApp.swift`, `ContentView.swift`, and `BrowserWebView.swift` to the app target.
-4. Set the deployment target to iOS 16 or later.
-5. Build and test.
+`POST /api/translate-chapter`
 
-## Next development stage
-Implement the translation backend:
-1. Fetch chapter images only where the source site permits it.
-2. Detect text regions with OCR.
-3. Translate dialogue using chapter context and a glossary.
-4. Clean original lettering and render Arabic text right-to-left.
-5. Return processed images in reading order.
-6. Add progress, retries, caching, and original/translated switching.
+```json
+{
+  "chapterUrl": "https://example.com/chapter/1",
+  "targetLanguage": "ar",
+  "style": "literary_fusha"
+}
+```
 
-Do not put API keys in the iOS app or in public GitHub files. Store them as server-side environment variables.
+Planned response:
+
+```json
+{
+  "status": "queued",
+  "jobId": "server-generated-id"
+}
+```
+
+The eventual worker will need permitted chapter-image retrieval, OCR, context-aware translation, image cleanup, Arabic right-to-left lettering, and result caching. Do not claim that chapter translation works until this pipeline is implemented and tested.
