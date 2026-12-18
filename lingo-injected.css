@@ -1,0 +1,7 @@
+#lingo-panel{position:fixed;z-index:2147483647;inset:auto 12px 12px 12px;max-height:72vh;overflow:auto;background:#171820;color:#f8f8fb;border:1px solid #454653;border-radius:16px;box-shadow:0 8px 40px #0008;padding:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#lingo-panel header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:#171820;padding:4px 0 12px}
+#lingo-panel button{background:#343541;color:white;border:0;border-radius:8px;padding:5px 12px;font-size:20px}
+#lingo-status{color:#c3b8ff;font-size:13px;line-height:1.7}
+#lingo-results article{border-top:1px solid #454653;padding:10px 0}
+#lingo-results h3{font-size:13px;color:#aaa2ff}
+#lingo-results .lingo-line{font-size:16px;line-height:1.9;margin:8px 0;color:#fff}
